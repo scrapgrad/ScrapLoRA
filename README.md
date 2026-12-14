@@ -1,6 +1,6 @@
 # ScrapLoRA experiments on FunctionGemma 270M
 
-These experiments compare where LoRA adapters are placed and how that placement affects task accuracy and peak GPU memory. Studies 1–3 used the same FunctionGemma checkpoint and FP32. Studies 1 and 2 used an NVIDIA Tesla T4 and three epochs per run. Study 3 used Apple M2 with 8 GB of unified memory. [Study 4](#study-4--gemmacapri-v11) compares routed ScrapLoRA with a historical MLX run on 6,652 training examples.
+These experiments compare where LoRA adapters are placed and how that placement affects task accuracy and peak GPU memory. Studies 1–3 used the same FunctionGemma checkpoint and FP32. Studies 1 and 2 used an NVIDIA Tesla T4 and three epochs per run. Study 3 used Apple M2 with 8 GB of unified memory. [Study 4](#study-4--scraplora-on-functiongemma) compares routed ScrapLoRA with a historical MLX run on 6,652 training examples.
 
 ## Study 1 — ScrapLoRA v1
 
@@ -65,7 +65,7 @@ Before adding the classifier, v1 had a paired median of 12 additional errors. Sa
 
 [Study 3 aggregate metrics](scraplora-m2-results.json)
 
-## Study 4 — GemmaCapri v11
+## Study 4 — ScrapLoRA on FunctionGemma
 
 Routed ScrapLoRA used **32.9% less recorded training time** including router preparation, but produced **18 fewer exact matches** across 129 paired examples. Both runs used 6,652 training examples for three epochs. The historical 18-block MLX run resumed from a checkpoint after epoch one. ScrapLoRA used PyTorch MPS and seed 42.
 
@@ -88,7 +88,7 @@ We matched inputs and expected outputs across both systems. The aggregate includ
 
 | Set | Examples | MLX exact | ScrapLoRA exact | MLX only | ScrapLoRA only |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GemmaCapri development | 44 | 40 | 35 | 6 | 1 |
+| Development | 44 | 40 | 35 | 6 | 1 |
 | Focus | 59 | 54 | 43 | 13 | 2 |
 | VMD | 26 | 22 | 20 | 5 | 3 |
 | **Total** | **129** | **116 (89.9%)** | **98 (76.0%)** | **24** | **6** |
@@ -107,4 +107,4 @@ The router made 20 of ScrapLoRA's 31 errors. It missed 10 required calls, attemp
 
 Mean ScrapLoRA training loss per optimizer step fell from 0.258 to 0.105 to 0.079. The run did not record validation loss. A matched follow-up should use the same framework, memory counters and evaluation split, with both layouts evaluated with and without routing.
 
-[Study 4 aggregate metrics](scraplora-gemmacapri-v11-results.json)
+[Study 4 aggregate metrics](scraplora-functiongemma-study-4.json)

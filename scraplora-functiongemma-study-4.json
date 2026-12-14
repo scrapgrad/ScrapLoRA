@@ -1,5 +1,7 @@
 {
   "study": 4,
+  "project": "ScrapLoRA",
+  "model": "google/functiongemma-270m-it",
   "training_examples": 6652,
   "epochs": 3,
   "comparison": "Historical cross-framework comparison. Evaluation includes 44 development examples.",
@@ -48,7 +50,7 @@
     ]
   },
   "by_set": {
-    "gemmacapri": {
+    "development": {
       "previous_mlx": {
         "exact": 40,
         "correct_call": 29,
