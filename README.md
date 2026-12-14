@@ -1,6 +1,6 @@
 # ScrapLoRA experiments on FunctionGemma 270M
 
-These experiments compare where LoRA adapters are placed and how that placement affects task accuracy and peak GPU memory. All studies used the same FunctionGemma checkpoint and FP32. Studies 1 and 2 used an NVIDIA Tesla T4 and three epochs per run. Study 3 used Apple M2 with 8 GB of unified memory.
+These experiments compare where LoRA adapters are placed and how that placement affects task accuracy and peak GPU memory. Studies 1–3 used the same FunctionGemma checkpoint and FP32. Studies 1 and 2 used an NVIDIA Tesla T4 and three epochs per run. Study 3 used Apple M2 with 8 GB of unified memory. [Study 4](#study-4--gemmacapri-v11) compares routed ScrapLoRA with a historical MLX run on 6,652 training examples.
 
 ## Study 1 — ScrapLoRA v1
 
@@ -64,3 +64,47 @@ Both training layouts used rank 8, alpha 16, dropout 0.05, microbatch size 1 and
 Before adding the classifier, v1 had a paired median of 12 additional errors. Sampled MPS tensor allocation fell by 28.50%, sampled driver allocation by 20.35%, and training time by 33.87%. We sampled synchronized stage boundaries during loading and training. Transient peaks can be missed, and these figures are not directly comparable with T4 peak VRAM. The separate classifier fit took about 20.4 seconds including feature extraction from the loaded model. End-to-end memory and latency for the combined system remain unmeasured.
 
 [Study 3 aggregate metrics](scraplora-m2-results.json)
+
+## Study 4 — GemmaCapri v11
+
+Routed ScrapLoRA used **32.9% less recorded training time** including router preparation, but produced **18 fewer exact matches** across 129 paired examples. Both runs used 6,652 training examples for three epochs. The historical 18-block MLX run resumed from a checkpoint after epoch one. ScrapLoRA used PyTorch MPS and seed 42.
+
+### Training cost
+
+| Measurement | Historical MLX LoRA | ScrapLoRA + router |
+| --- | ---: | ---: |
+| Trainable parameters | 1,898,496 | 208,005 |
+| Adapter training | 5 h 44 min 33 s | 3 h 20 min 24 s |
+| Router preparation and fitting | — | 30 min 39 s |
+| Combined recorded time | 5 h 44 min 33 s | 3 h 51 min 03 s |
+
+ScrapLoRA trained 204,800 adapter parameters in blocks 10, 11, 13, 16 and 17. A separate 3,205-parameter classifier read the frozen model's block 9 features. It selected TOOL, CLARIFY, OUT_OF_SCOPE, NO_ACTION or INVALID_ARGUMENT. For TOOL, the adapter generated the function name and arguments after a supplied opening token. The other four routes returned labels directly.
+
+The MLX log reported a 2.91 GB peak. During adapter training, sampled MPS tensor and driver allocations reached 3.43 GB and 4.98 GB respectively. These counters cover different allocations, so this comparison cannot establish memory savings. Training intervals, parameter budgets, frameworks and decoding procedures also differ. The timing result describes these two runs and cannot isolate the effect of block placement.
+
+### Paired evaluation
+
+We matched inputs and expected outputs across both systems. The aggregate includes 44 development examples. A tool call must match both the function name and its arguments.
+
+| Set | Examples | MLX exact | ScrapLoRA exact | MLX only | ScrapLoRA only |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GemmaCapri development | 44 | 40 | 35 | 6 | 1 |
+| Focus | 59 | 54 | 43 | 13 | 2 |
+| VMD | 26 | 22 | 20 | 5 | 3 |
+| **Total** | **129** | **116 (89.9%)** | **98 (76.0%)** | **24** | **6** |
+
+Both systems answered 92 examples correctly and both missed seven. Focus accounted for 11 of the 18 additional errors.
+
+| Error type | MLX | ScrapLoRA |
+| --- | ---: | ---: |
+| Missed required call | 10 | 10 |
+| Wrong tool | 2 | 10 |
+| Wrong arguments | 1 | 1 |
+| Call attempted when a decision was required | 0 | 6 |
+| Wrong decision label | 0 | 4 |
+
+The router made 20 of ScrapLoRA's 31 errors. It missed 10 required calls, attempted six unnecessary calls and assigned four incorrect decision labels. Of the 84 required calls, 74 reached the generator and 63 matched exactly. Correcting a routing error would still leave the generator responsible for selecting the tool and arguments.
+
+Mean ScrapLoRA training loss per optimizer step fell from 0.258 to 0.105 to 0.079. The run did not record validation loss. A matched follow-up should use the same framework, memory counters and evaluation split, with both layouts evaluated with and without routing.
+
+[Study 4 aggregate metrics](scraplora-gemmacapri-v11-results.json)
