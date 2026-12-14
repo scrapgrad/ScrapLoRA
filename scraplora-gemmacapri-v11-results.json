@@ -1,0 +1,122 @@
+{
+  "study": 4,
+  "training_examples": 6652,
+  "epochs": 3,
+  "comparison": "Historical cross-framework comparison. Evaluation includes 44 development examples.",
+  "previous_mlx": {
+    "block_count": 18,
+    "trainable_parameters": 1898496,
+    "training_log_seconds": 20673,
+    "reported_peak_gb": 2.91,
+    "resumed_after_epoch": 1
+  },
+  "scraplora_routed": {
+    "revision": "39eccb091651513a5dfb56892d3714c1b5b8276c",
+    "seed": 42,
+    "versions": {
+      "torch": "2.12.1",
+      "transformers": "5.12.1",
+      "peft": "0.19.1"
+    },
+    "blocks": [
+      10,
+      11,
+      13,
+      16,
+      17
+    ],
+    "classes": [
+      "TOOL",
+      "CLARIFY",
+      "OUT_OF_SCOPE",
+      "NO_ACTION",
+      "INVALID_ARGUMENT"
+    ],
+    "adapter_parameters": 204800,
+    "router_parameters": 3205,
+    "router_feature_s": 1838.690563415992,
+    "router_total_s": 1839.0508099580184,
+    "train_s": 12024.030809041986,
+    "sampled_training_peak": {
+      "allocated_bytes": 3430459136,
+      "driver_bytes": 4984307712
+    },
+    "mean_step_training_loss_by_epoch": [
+      0.257758,
+      0.104597,
+      0.078781
+    ]
+  },
+  "by_set": {
+    "gemmacapri": {
+      "previous_mlx": {
+        "exact": 40,
+        "correct_call": 29,
+        "unnecessary_clarify": 2,
+        "false_call": 0,
+        "total": 44
+      },
+      "scraplora_routed": {
+        "exact": 35,
+        "correct_call": 25,
+        "unnecessary_clarify": 2,
+        "false_call": 0,
+        "total": 44
+      }
+    },
+    "focus": {
+      "previous_mlx": {
+        "exact": 54,
+        "correct_call": 34,
+        "unnecessary_clarify": 4,
+        "false_call": 0,
+        "total": 59
+      },
+      "scraplora_routed": {
+        "exact": 43,
+        "correct_call": 28,
+        "unnecessary_clarify": 2,
+        "false_call": 4,
+        "total": 59
+      }
+    },
+    "vmd": {
+      "previous_mlx": {
+        "exact": 22,
+        "correct_call": 8,
+        "unnecessary_clarify": 4,
+        "false_call": 0,
+        "total": 26
+      },
+      "scraplora_routed": {
+        "exact": 20,
+        "correct_call": 10,
+        "unnecessary_clarify": 1,
+        "false_call": 2,
+        "total": 26
+      }
+    }
+  },
+  "paired_exact": {
+    "both": 92,
+    "mlx_only": 24,
+    "scraplora_only": 6,
+    "neither": 7
+  },
+  "error_counts": {
+    "previous_mlx": {
+      "missed_call": 10,
+      "wrong_tool": 2,
+      "wrong_arguments": 1,
+      "false_call": 0,
+      "wrong_decision": 0
+    },
+    "scraplora_routed": {
+      "missed_call": 10,
+      "wrong_tool": 10,
+      "wrong_arguments": 1,
+      "false_call": 6,
+      "wrong_decision": 4
+    }
+  }
+}
