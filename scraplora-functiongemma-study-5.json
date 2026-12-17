@@ -1,0 +1,107 @@
+{
+  "study": 5,
+  "project": "ScrapLoRA",
+  "model": "google/functiongemma-270m-it",
+  "seed": 42,
+  "revision": "39eccb091651513a5dfb56892d3714c1b5b8276c",
+  "training_examples": 6652,
+  "device": "Apple M2, PyTorch MPS, FP32",
+  "evaluation_includes_development": true,
+  "router_parameters": 3205,
+  "adapter_parameters": 204800,
+  "v1": {
+    "epoch_sizes": [
+      6652,
+      6652,
+      6652
+    ],
+    "steps": 1248,
+    "adapter_seconds": 12024.030809041986,
+    "router_seconds": 1839.0508099580184,
+    "combined_seconds": 13863.081619000004,
+    "sampled_training_peak": {
+      "allocated_bytes": 3430459136,
+      "driver_bytes": 4984307712
+    },
+    "adapter_training_forward_block_calls": 359208
+  },
+  "v2": {
+    "epoch_sizes": [
+      6652,
+      4989,
+      3326
+    ],
+    "steps": 936,
+    "adapter_seconds": 8057.958996166999,
+    "router_seconds": 1850.4607524169842,
+    "combined_seconds": 9908.419748583983,
+    "sampled_training_peak": {
+      "allocated_bytes": 3447343616,
+      "driver_bytes": 4994793472
+    },
+    "adapter_training_forward_block_calls": 186256,
+    "cache": {
+      "prefix_calls": 6652,
+      "read_examples": 8315,
+      "written_examples": 6652,
+      "disk_bytes": 18259693056
+    },
+    "process_cpu_seconds": 1673.654575,
+    "mean_step_loss": [
+      0.25775776982593995,
+      0.10875019470516306,
+      0.0865375731820957
+    ],
+    "development_token_nll": 0.07012942864762983
+  },
+  "evaluation": {
+    "development": {
+      "v1": {
+        "exact": 35,
+        "correct_call": 25,
+        "unnecessary_clarify": 2,
+        "false_call": 0,
+        "total": 44
+      },
+      "v2": {
+        "exact": 35,
+        "correct_call": 25,
+        "unnecessary_clarify": 2,
+        "false_call": 0,
+        "total": 44
+      }
+    },
+    "focus": {
+      "v1": {
+        "exact": 43,
+        "correct_call": 28,
+        "unnecessary_clarify": 2,
+        "false_call": 4,
+        "total": 59
+      },
+      "v2": {
+        "exact": 41,
+        "correct_call": 26,
+        "unnecessary_clarify": 2,
+        "false_call": 4,
+        "total": 59
+      }
+    },
+    "vmd": {
+      "v1": {
+        "exact": 20,
+        "correct_call": 10,
+        "unnecessary_clarify": 1,
+        "false_call": 2,
+        "total": 26
+      },
+      "v2": {
+        "exact": 20,
+        "correct_call": 10,
+        "unnecessary_clarify": 1,
+        "false_call": 2,
+        "total": 26
+      }
+    }
+  }
+}
