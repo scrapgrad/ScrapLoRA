@@ -108,3 +108,26 @@ The router made 20 of ScrapLoRA's 31 errors. It missed 10 required calls, attemp
 Mean ScrapLoRA training loss per optimizer step fell from 0.258 to 0.105 to 0.079. The run did not record validation loss. A matched follow-up should use the same framework, memory counters and evaluation split, with both layouts evaluated with and without routing.
 
 [Study 4 aggregate metrics](scraplora-functiongemma-study-4.json)
+
+## Study 5 — ScrapLoRA v2 on FunctionGemma
+
+On Apple M2, v2 cut recorded adapter training and router preparation time by **28.5%** compared with routed v1. Exact matches fell from **98 to 96 out of 129**. This is one run per version at seed 42 on the Study 4 data, including 44 development examples.
+
+Both versions trained 204,800 adapter parameters in blocks 10, 11, 13, 16 and 17 and used a 3,205-parameter router. During the first epoch, v2 cached the outputs of the first ten frozen blocks in FP32. Later epochs reused those activations and sampled fewer examples at random while approximately preserving the distribution of expected answers.
+
+| Measurement | Routed v1 | Routed v2 |
+| --- | ---: | ---: |
+| Examples by epoch | 6,652 / 6,652 / 6,652 | 6,652 / 4,989 / 3,326 |
+| Optimizer steps | 1,248 | 936 |
+| Forward block calls in adapter training | 359,208 | 186,256 |
+| Adapter training | 3 h 20 min 24 s | 2 h 14 min 18 s |
+| Including router preparation | 3 h 51 min 03 s | 2 h 45 min 08 s |
+| Sampled MPS tensor allocation | 3.43 GB | 3.45 GB |
+| Sampled MPS driver allocation | 4.98 GB | 4.99 GB |
+| Development / Focus / VMD exact matches | 35 / 43 / 20 | 35 / 41 / 20 |
+
+The two lost matches came from Focus. One prediction selected the wrong tool and one selected the wrong power mode. The router made identical decisions in both runs, including six unnecessary calls. Evaluation was recovered separately after training and is excluded from the recorded times.
+
+The temporary cache used 18.26 GB of disk space. The schedule implies **48.15% fewer forward block calls** during adapter training. This count excludes backward passes, routing and other operations. We did not measure energy or total FLOPs. Sampled memory was essentially unchanged. Because caching and sampling changed together, this comparison cannot isolate their individual contributions.
+
+[Study 5 aggregate metrics](scraplora-functiongemma-study-5.json)
