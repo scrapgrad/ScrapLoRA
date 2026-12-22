@@ -1,0 +1,689 @@
+{
+  "classic": {
+    "summary": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "seed": 42,
+      "selection": "max exact, min false_call, min nll on 44 validation rows",
+      "epoch": 3,
+      "sha256": "205b4ef7675ba5ea0ea15a53c79b54dd0922f32c5daafada59457a8a02afb02c",
+      "training": [
+        {
+          "epoch": 1,
+          "examples": 6652,
+          "steps": 832,
+          "target_nll": 0.026230806729941884
+        },
+        {
+          "epoch": 2,
+          "examples": 4989,
+          "steps": 624,
+          "target_nll": 0.005308668565999959
+        },
+        {
+          "epoch": 3,
+          "examples": 3326,
+          "steps": 416,
+          "target_nll": 0.003800163986136003
+        }
+      ],
+      "validation": [
+        {
+          "total": 44,
+          "correct": 34,
+          "by_class": {
+            "TOOL": {
+              "total": 33,
+              "correct": 30
+            },
+            "CLARIFY": {
+              "total": 3,
+              "correct": 1
+            },
+            "OUT_OF_SCOPE": {
+              "total": 4,
+              "correct": 2
+            },
+            "NO_ACTION": {
+              "total": 2,
+              "correct": 0
+            },
+            "INVALID_ARGUMENT": {
+              "total": 2,
+              "correct": 1
+            }
+          },
+          "false_call": 1,
+          "missed": 3,
+          "invalid": 3,
+          "nll": 0.19059378239347124
+        },
+        {
+          "total": 44,
+          "correct": 44,
+          "by_class": {
+            "TOOL": {
+              "total": 33,
+              "correct": 33
+            },
+            "CLARIFY": {
+              "total": 3,
+              "correct": 3
+            },
+            "OUT_OF_SCOPE": {
+              "total": 4,
+              "correct": 4
+            },
+            "NO_ACTION": {
+              "total": 2,
+              "correct": 2
+            },
+            "INVALID_ARGUMENT": {
+              "total": 2,
+              "correct": 2
+            }
+          },
+          "false_call": 0,
+          "missed": 0,
+          "invalid": 0,
+          "nll": 0.0005981153633998431
+        },
+        {
+          "total": 44,
+          "correct": 44,
+          "by_class": {
+            "TOOL": {
+              "total": 33,
+              "correct": 33
+            },
+            "CLARIFY": {
+              "total": 3,
+              "correct": 3
+            },
+            "OUT_OF_SCOPE": {
+              "total": 4,
+              "correct": 4
+            },
+            "NO_ACTION": {
+              "total": 2,
+              "correct": 2
+            },
+            "INVALID_ARGUMENT": {
+              "total": 2,
+              "correct": 2
+            }
+          },
+          "false_call": 0,
+          "missed": 0,
+          "invalid": 0,
+          "nll": 0.0008098939726913887
+        },
+        {
+          "total": 44,
+          "correct": 44,
+          "by_class": {
+            "TOOL": {
+              "total": 33,
+              "correct": 33
+            },
+            "CLARIFY": {
+              "total": 3,
+              "correct": 3
+            },
+            "OUT_OF_SCOPE": {
+              "total": 4,
+              "correct": 4
+            },
+            "NO_ACTION": {
+              "total": 2,
+              "correct": 2
+            },
+            "INVALID_ARGUMENT": {
+              "total": 2,
+              "correct": 2
+            }
+          },
+          "false_call": 0,
+          "missed": 0,
+          "invalid": 0,
+          "nll": 0.00040093497715253703
+        }
+      ],
+      "base_source": "Identical validation token sequences, untrained Qwen3-4B from q4-study",
+      "precompute": null,
+      "fit_seconds": 61226.889995498204,
+      "fit_peak_bytes": 5181394402,
+      "overall": {
+        "tag": "106b26cf8bf04bfcb7c362378c15fe96030064ab98972f3523c554fb205447af",
+        "steps": 1872,
+        "peak": 5181394402,
+        "total_s": 61226.889995498204,
+        "cpu_s": 10948.181425999992,
+        "disk": 0,
+        "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25"
+      },
+      "rank": 8,
+      "blocks": 36,
+      "checkpointing": true,
+      "params": 5898240
+    },
+    "metrics": {
+      "epoch": 3,
+      "focus": {
+        "total": 59,
+        "correct": 57,
+        "by_class": {
+          "TOOL": {
+            "total": 39,
+            "correct": 38
+          },
+          "CLARIFY": {
+            "total": 6,
+            "correct": 6
+          },
+          "OUT_OF_SCOPE": {
+            "total": 14,
+            "correct": 13
+          },
+          "NO_ACTION": {
+            "total": 0,
+            "correct": 0
+          },
+          "INVALID_ARGUMENT": {
+            "total": 0,
+            "correct": 0
+          }
+        },
+        "false_call": 0,
+        "missed": 0,
+        "invalid": 1,
+        "nll": 0.008202305379903541
+      },
+      "vmd": {
+        "total": 26,
+        "correct": 26,
+        "by_class": {
+          "TOOL": {
+            "total": 12,
+            "correct": 12
+          },
+          "CLARIFY": {
+            "total": 7,
+            "correct": 7
+          },
+          "OUT_OF_SCOPE": {
+            "total": 2,
+            "correct": 2
+          },
+          "NO_ACTION": {
+            "total": 5,
+            "correct": 5
+          },
+          "INVALID_ARGUMENT": {
+            "total": 0,
+            "correct": 0
+          }
+        },
+        "false_call": 0,
+        "missed": 0,
+        "invalid": 0,
+        "nll": 0.0006023753773082386
+      },
+      "extra": {
+        "total": 85,
+        "correct": 83,
+        "by_class": {
+          "TOOL": {
+            "total": 51,
+            "correct": 50
+          },
+          "CLARIFY": {
+            "total": 13,
+            "correct": 13
+          },
+          "OUT_OF_SCOPE": {
+            "total": 16,
+            "correct": 15
+          },
+          "NO_ACTION": {
+            "total": 5,
+            "correct": 5
+          },
+          "INVALID_ARGUMENT": {
+            "total": 0,
+            "correct": 0
+          }
+        },
+        "false_call": 0,
+        "missed": 0,
+        "invalid": 1,
+        "nll": 0.006177410534921402
+      },
+      "historical": {
+        "total": 129,
+        "correct": 127,
+        "by_class": {
+          "TOOL": {
+            "total": 84,
+            "correct": 83
+          },
+          "CLARIFY": {
+            "total": 16,
+            "correct": 16
+          },
+          "OUT_OF_SCOPE": {
+            "total": 20,
+            "correct": 19
+          },
+          "NO_ACTION": {
+            "total": 7,
+            "correct": 7
+          },
+          "INVALID_ARGUMENT": {
+            "total": 2,
+            "correct": 2
+          }
+        },
+        "false_call": 0,
+        "missed": 0,
+        "invalid": 1,
+        "nll": 0.004063911249659837
+      }
+    },
+    "synthetic52": {
+      "epoch": 3,
+      "sha256": "205b4ef7675ba5ea0ea15a53c79b54dd0922f32c5daafada59457a8a02afb02c",
+      "dataset": "7febebbfbe0bd6efe3c096aadb4d762bb757ee9e3ad8d7ae46d7bdb098ca874c",
+      "metrics": {
+        "total": 52,
+        "correct": 49,
+        "by_class": {
+          "TOOL": {
+            "total": 27,
+            "correct": 26
+          },
+          "CLARIFY": {
+            "total": 7,
+            "correct": 7
+          },
+          "OUT_OF_SCOPE": {
+            "total": 10,
+            "correct": 9
+          },
+          "NO_ACTION": {
+            "total": 5,
+            "correct": 4
+          },
+          "INVALID_ARGUMENT": {
+            "total": 3,
+            "correct": 3
+          }
+        },
+        "false_call": 1,
+        "missed": 0,
+        "invalid": 0,
+        "nll": 0.009815249633789063
+      }
+    }
+  },
+  "v4": {
+    "summary": {
+      "model": "mlx-community/Qwen3-4B-4bit",
+      "seed": 42,
+      "selection": "max exact, min false_call, min nll on 44 validation rows",
+      "epoch": 2,
+      "sha256": "6b95f4d4820ac33cbbbcb3c6d8f53046dc311e57a1d45c7d30791cab060cb23c",
+      "training": [
+        {
+          "epoch": 1,
+          "examples": 6652,
+          "steps": 832,
+          "target_nll": 0.05533959957915132
+        },
+        {
+          "epoch": 2,
+          "examples": 4989,
+          "steps": 624,
+          "target_nll": 0.02453174046562074
+        },
+        {
+          "epoch": 3,
+          "examples": 3326,
+          "steps": 416,
+          "target_nll": 0.017482816863626013
+        }
+      ],
+      "validation": [
+        {
+          "total": 44,
+          "correct": 34,
+          "by_class": {
+            "TOOL": {
+              "total": 33,
+              "correct": 30
+            },
+            "CLARIFY": {
+              "total": 3,
+              "correct": 1
+            },
+            "OUT_OF_SCOPE": {
+              "total": 4,
+              "correct": 2
+            },
+            "NO_ACTION": {
+              "total": 2,
+              "correct": 0
+            },
+            "INVALID_ARGUMENT": {
+              "total": 2,
+              "correct": 1
+            }
+          },
+          "false_call": 1,
+          "missed": 3,
+          "invalid": 3,
+          "nll": 0.19059378239347124
+        },
+        {
+          "total": 44,
+          "correct": 41,
+          "by_class": {
+            "TOOL": {
+              "total": 33,
+              "correct": 31
+            },
+            "CLARIFY": {
+              "total": 3,
+              "correct": 2
+            },
+            "OUT_OF_SCOPE": {
+              "total": 4,
+              "correct": 4
+            },
+            "NO_ACTION": {
+              "total": 2,
+              "correct": 2
+            },
+            "INVALID_ARGUMENT": {
+              "total": 2,
+              "correct": 2
+            }
+          },
+          "false_call": 0,
+          "missed": 2,
+          "invalid": 0,
+          "nll": 0.017015282718138
+        },
+        {
+          "total": 44,
+          "correct": 42,
+          "by_class": {
+            "TOOL": {
+              "total": 33,
+              "correct": 31
+            },
+            "CLARIFY": {
+              "total": 3,
+              "correct": 3
+            },
+            "OUT_OF_SCOPE": {
+              "total": 4,
+              "correct": 4
+            },
+            "NO_ACTION": {
+              "total": 2,
+              "correct": 2
+            },
+            "INVALID_ARGUMENT": {
+              "total": 2,
+              "correct": 2
+            }
+          },
+          "false_call": 0,
+          "missed": 2,
+          "invalid": 0,
+          "nll": 0.015194002120033733
+        },
+        {
+          "total": 44,
+          "correct": 41,
+          "by_class": {
+            "TOOL": {
+              "total": 33,
+              "correct": 31
+            },
+            "CLARIFY": {
+              "total": 3,
+              "correct": 2
+            },
+            "OUT_OF_SCOPE": {
+              "total": 4,
+              "correct": 4
+            },
+            "NO_ACTION": {
+              "total": 2,
+              "correct": 2
+            },
+            "INVALID_ARGUMENT": {
+              "total": 2,
+              "correct": 2
+            }
+          },
+          "false_call": 0,
+          "missed": 2,
+          "invalid": 0,
+          "nll": 0.013729487223246286
+        }
+      ],
+      "base_source": "Identical validation token sequences, untrained Qwen3-4B from q4-study",
+      "precompute": {
+        "tag": "106b26cf8bf04bfcb7c362378c15fe96030064ab98972f3523c554fb205447af",
+        "seconds": 1675.9440594209518,
+        "cpu": 57.51018699999989,
+        "ready": 6652,
+        "peak": 2993709388,
+        "disk": 1135466551
+      },
+      "fit_seconds": 5015.444831042063,
+      "fit_peak_bytes": 3433298974,
+      "overall": {
+        "tag": "106b26cf8bf04bfcb7c362378c15fe96030064ab98972f3523c554fb205447af",
+        "steps": 1872,
+        "peak": 3433298974,
+        "total_s": 6691.388890463015,
+        "cpu_s": 982.8722969999992,
+        "disk": 1135466551,
+        "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25"
+      },
+      "shared_check": {
+        "ref": 0.06844913836606999,
+        "new": 0.0686369389295578,
+        "cosine": 0.9996449947357178,
+        "peak": 3070808270
+      },
+      "params": 819200
+    },
+    "metrics": {
+      "epoch": 2,
+      "focus": {
+        "total": 59,
+        "correct": 54,
+        "by_class": {
+          "TOOL": {
+            "total": 39,
+            "correct": 38
+          },
+          "CLARIFY": {
+            "total": 6,
+            "correct": 6
+          },
+          "OUT_OF_SCOPE": {
+            "total": 14,
+            "correct": 10
+          },
+          "NO_ACTION": {
+            "total": 0,
+            "correct": 0
+          },
+          "INVALID_ARGUMENT": {
+            "total": 0,
+            "correct": 0
+          }
+        },
+        "false_call": 1,
+        "missed": 1,
+        "invalid": 0,
+        "nll": 0.01822400318001801
+      },
+      "vmd": {
+        "total": 26,
+        "correct": 24,
+        "by_class": {
+          "TOOL": {
+            "total": 12,
+            "correct": 12
+          },
+          "CLARIFY": {
+            "total": 7,
+            "correct": 7
+          },
+          "OUT_OF_SCOPE": {
+            "total": 2,
+            "correct": 1
+          },
+          "NO_ACTION": {
+            "total": 5,
+            "correct": 4
+          },
+          "INVALID_ARGUMENT": {
+            "total": 0,
+            "correct": 0
+          }
+        },
+        "false_call": 1,
+        "missed": 0,
+        "invalid": 0,
+        "nll": 0.020183779976584694
+      },
+      "extra": {
+        "total": 85,
+        "correct": 78,
+        "by_class": {
+          "TOOL": {
+            "total": 51,
+            "correct": 50
+          },
+          "CLARIFY": {
+            "total": 13,
+            "correct": 13
+          },
+          "OUT_OF_SCOPE": {
+            "total": 16,
+            "correct": 11
+          },
+          "NO_ACTION": {
+            "total": 5,
+            "correct": 4
+          },
+          "INVALID_ARGUMENT": {
+            "total": 0,
+            "correct": 0
+          }
+        },
+        "false_call": 2,
+        "missed": 1,
+        "invalid": 0,
+        "nll": 0.018746158243463113
+      },
+      "historical": {
+        "total": 129,
+        "correct": 120,
+        "by_class": {
+          "TOOL": {
+            "total": 84,
+            "correct": 81
+          },
+          "CLARIFY": {
+            "total": 16,
+            "correct": 16
+          },
+          "OUT_OF_SCOPE": {
+            "total": 20,
+            "correct": 15
+          },
+          "NO_ACTION": {
+            "total": 7,
+            "correct": 6
+          },
+          "INVALID_ARGUMENT": {
+            "total": 2,
+            "correct": 2
+          }
+        },
+        "false_call": 2,
+        "missed": 3,
+        "invalid": 0,
+        "nll": 0.017446493880145835
+      }
+    },
+    "synthetic52": {
+      "epoch": 2,
+      "sha256": "6b95f4d4820ac33cbbbcb3c6d8f53046dc311e57a1d45c7d30791cab060cb23c",
+      "dataset": "7febebbfbe0bd6efe3c096aadb4d762bb757ee9e3ad8d7ae46d7bdb098ca874c",
+      "metrics": {
+        "total": 52,
+        "correct": 47,
+        "by_class": {
+          "TOOL": {
+            "total": 27,
+            "correct": 25
+          },
+          "CLARIFY": {
+            "total": 7,
+            "correct": 7
+          },
+          "OUT_OF_SCOPE": {
+            "total": 10,
+            "correct": 9
+          },
+          "NO_ACTION": {
+            "total": 5,
+            "correct": 4
+          },
+          "INVALID_ARGUMENT": {
+            "total": 3,
+            "correct": 2
+          }
+        },
+        "false_call": 2,
+        "missed": 2,
+        "invalid": 0,
+        "nll": 0.02656087341308594
+      }
+    }
+  },
+  "paired": {
+    "dev": {
+      "both": 42,
+      "classic_only": 2,
+      "v4_only": 0,
+      "neither": 0
+    },
+    "extra": {
+      "both": 76,
+      "classic_only": 7,
+      "v4_only": 2,
+      "neither": 0
+    }
+  },
+  "percent_reduction": {
+    "peak": 33.73793408440865,
+    "total_s": 89.07115992506722,
+    "cpu_s": 91.02250630715845
+  },
+  "speed_ratio": 9.150101869398533,
+  "notes": [
+    "Single seed on M2 8 GB. MLX peak bytes. No energy measurements for these runs.",
+    "Historical total includes 44 validation examples used to select epochs. The 52 synthetic cases are separate.",
+    "Recorded seconds exclude evaluation and some bookkeeping. CPU seconds do not measure GPU work."
+  ]
+}
