@@ -1,4 +1,4 @@
-# ScrapLoRA experiments on FunctionGemma 270M
+# ScrapLoRA experiments on FunctionGemma and Qwen3-4B
 
 These experiments compare where LoRA adapters are placed and how that placement affects task accuracy and peak GPU memory. Studies 1–3 used the same FunctionGemma checkpoint and FP32. Studies 1 and 2 used an NVIDIA Tesla T4 and three epochs per run. Study 3 used Apple M2 with 8 GB of unified memory. [Study 4](#study-4--scraplora-on-functiongemma) compares routed ScrapLoRA with a historical MLX run on 6,652 training examples.
 
@@ -131,3 +131,18 @@ The two lost matches came from Focus. One prediction selected the wrong tool and
 The temporary cache used 18.26 GB of disk space. The schedule implies **48.15% fewer forward block calls** during adapter training. This count excludes backward passes, routing and other operations. We did not measure energy or total FLOPs. Sampled memory was essentially unchanged. Because caching and sampling changed together, this comparison cannot isolate their individual contributions.
 
 [Study 5 aggregate metrics](scraplora-functiongemma-study-5.json)
+
+## Study 6 — Qwen3-4B on an 8 GB Apple M2
+
+ScrapLoRA V4 used **33.7% less peak MLX memory** and scored two fewer exact matches on 52 synthetic cases. Both methods used the same 4-bit MLX model, seed 42, Q/K/V/O projections, shared prompt computation, target-only logits and 1,872 updates. Three passes sampled 6,652, 4,989 and 3,326 examples in identical order across methods.
+
+| Method | Trainable parameters | Peak MLX | Recorded training | Validation | Additional cases | Separate synthetic set |
+|---|---:|---:|---:|---:|---:|---:|
+| LoRA, 36 blocks, rank 8 | 5,898,240 | 5.18 GB | 17 h 00 min | 44/44 | 83/85 | 49/52 |
+| V4, last five blocks, ranks 12/10/8/6/4 | 819,200 | 3.43 GB | 1 h 52 min | 42/44 | 78/85 | 47/52 |
+
+Validation selected epoch 3 for LoRA and epoch 2 for V4. The historical 127/129 and 120/129 totals include those 44 validation cases. On the 85 additional cases V4 got 50/51 tool calls right and 28/34 decisions right. It made two unnecessary calls. The separate synthetic set covers 13 scenarios and does not establish real-world accuracy.
+
+V4 reused a 1.14 GB disk cache for the frozen prefix. Its time includes precomputation. The all-block baseline recomputed activations during backpropagation to fit in memory. Evaluation, pauses between runs and some bookkeeping were excluded. Sleep, interruptions and background load can affect timings. This single run compares complete configurations. It cannot isolate the effect of individual changes or establish energy savings. No power samples were collected for these full runs.
+
+[Study 6 aggregate metrics](scraplora-qwen3-study-6.json)
