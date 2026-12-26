@@ -1,0 +1,409 @@
+{
+  "study": 7,
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "hardware": "Apple M2, 8 GB unified memory",
+  "framework": "MLX 0.31.2 / mlx-lm 0.31.3",
+  "seed": 42,
+  "blocks": [
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "ranks": [
+    12,
+    10,
+    8,
+    6,
+    4
+  ],
+  "trainable_parameters": 819200,
+  "examples_per_pass": [
+    6652,
+    4989,
+    3326
+  ],
+  "v4": {
+    "selected_epoch": 2,
+    "peak_mlx_bytes": 3433298974,
+    "precompute_seconds": 1675.9440594209518,
+    "fit_seconds": 5015.444831042063,
+    "total_seconds": 6691.388890463015,
+    "cache_bytes": 1135466551,
+    "steps": 1872,
+    "precompute_peak_mlx_bytes": 2993709388,
+    "fit_peak_mlx_bytes": 3433298974,
+    "training": [
+      {
+        "epoch": 1,
+        "examples": 6652,
+        "steps": 832,
+        "target_nll": 0.05533959957915132
+      },
+      {
+        "epoch": 2,
+        "examples": 4989,
+        "steps": 624,
+        "target_nll": 0.02453174046562074
+      },
+      {
+        "epoch": 3,
+        "examples": 3326,
+        "steps": 416,
+        "target_nll": 0.017482816863626013
+      }
+    ],
+    "validation_by_epoch": [
+      {
+        "epoch": 1,
+        "exact": 41,
+        "nll": 0.017015282718138
+      },
+      {
+        "epoch": 2,
+        "exact": 42,
+        "nll": 0.015194002120033733
+      },
+      {
+        "epoch": 3,
+        "exact": 41,
+        "nll": 0.013729487223246286
+      }
+    ],
+    "scores": {
+      "validation": {
+        "total": 44,
+        "correct": 42,
+        "by_class": {
+          "TOOL": {
+            "total": 33,
+            "correct": 31
+          },
+          "CLARIFY": {
+            "total": 3,
+            "correct": 3
+          },
+          "OUT_OF_SCOPE": {
+            "total": 4,
+            "correct": 4
+          },
+          "NO_ACTION": {
+            "total": 2,
+            "correct": 2
+          },
+          "INVALID_ARGUMENT": {
+            "total": 2,
+            "correct": 2
+          }
+        },
+        "false_call": 0,
+        "missed": 2,
+        "invalid": 0,
+        "nll": 0.015194002120033733
+      },
+      "additional": {
+        "total": 85,
+        "correct": 78,
+        "by_class": {
+          "TOOL": {
+            "total": 51,
+            "correct": 50
+          },
+          "CLARIFY": {
+            "total": 13,
+            "correct": 13
+          },
+          "OUT_OF_SCOPE": {
+            "total": 16,
+            "correct": 11
+          },
+          "NO_ACTION": {
+            "total": 5,
+            "correct": 4
+          },
+          "INVALID_ARGUMENT": {
+            "total": 0,
+            "correct": 0
+          }
+        },
+        "false_call": 2,
+        "missed": 1,
+        "invalid": 0,
+        "nll": 0.018746158243463113
+      },
+      "historical": {
+        "total": 129,
+        "correct": 120,
+        "by_class": {
+          "TOOL": {
+            "total": 84,
+            "correct": 81
+          },
+          "CLARIFY": {
+            "total": 16,
+            "correct": 16
+          },
+          "OUT_OF_SCOPE": {
+            "total": 20,
+            "correct": 15
+          },
+          "NO_ACTION": {
+            "total": 7,
+            "correct": 6
+          },
+          "INVALID_ARGUMENT": {
+            "total": 2,
+            "correct": 2
+          }
+        },
+        "false_call": 2,
+        "missed": 3,
+        "invalid": 0,
+        "nll": 0.017446493880145835
+      },
+      "synthetic": {
+        "total": 52,
+        "correct": 47,
+        "by_class": {
+          "TOOL": {
+            "total": 27,
+            "correct": 25
+          },
+          "CLARIFY": {
+            "total": 7,
+            "correct": 7
+          },
+          "OUT_OF_SCOPE": {
+            "total": 10,
+            "correct": 9
+          },
+          "NO_ACTION": {
+            "total": 5,
+            "correct": 4
+          },
+          "INVALID_ARGUMENT": {
+            "total": 3,
+            "correct": 2
+          }
+        },
+        "false_call": 2,
+        "missed": 2,
+        "invalid": 0,
+        "nll": 0.02656087341308594
+      }
+    }
+  },
+  "v5": {
+    "selected_epoch": 2,
+    "peak_mlx_bytes": 1776954820,
+    "precompute_seconds": 1725.6971262522347,
+    "fit_seconds": 6655.52361246504,
+    "total_seconds": 8381.220738717275,
+    "cache_bytes": 2960203738,
+    "steps": 1872,
+    "precompute_peak_mlx_bytes": 1594619432,
+    "fit_peak_mlx_bytes": 1776954820,
+    "training": [
+      {
+        "epoch": 1,
+        "examples": 6652,
+        "steps": 832,
+        "target_nll": 0.055594895774636714
+      },
+      {
+        "epoch": 2,
+        "examples": 4989,
+        "steps": 624,
+        "target_nll": 0.024641866401800754
+      },
+      {
+        "epoch": 3,
+        "examples": 3326,
+        "steps": 416,
+        "target_nll": 0.017697302075689068
+      }
+    ],
+    "validation_by_epoch": [
+      {
+        "epoch": 1,
+        "exact": 41,
+        "nll": 0.017264785080299206
+      },
+      {
+        "epoch": 2,
+        "exact": 42,
+        "nll": 0.014854536957290398
+      },
+      {
+        "epoch": 3,
+        "exact": 41,
+        "nll": 0.010790823460340142
+      }
+    ],
+    "scores": {
+      "validation": {
+        "total": 44,
+        "correct": 42,
+        "by_class": {
+          "TOOL": {
+            "total": 33,
+            "correct": 31
+          },
+          "CLARIFY": {
+            "total": 3,
+            "correct": 3
+          },
+          "OUT_OF_SCOPE": {
+            "total": 4,
+            "correct": 4
+          },
+          "NO_ACTION": {
+            "total": 2,
+            "correct": 2
+          },
+          "INVALID_ARGUMENT": {
+            "total": 2,
+            "correct": 2
+          }
+        },
+        "false_call": 0,
+        "missed": 2,
+        "invalid": 0,
+        "nll": 0.014854536957290398
+      },
+      "additional": {
+        "total": 85,
+        "correct": 78,
+        "by_class": {
+          "TOOL": {
+            "total": 51,
+            "correct": 50
+          },
+          "CLARIFY": {
+            "total": 13,
+            "correct": 13
+          },
+          "OUT_OF_SCOPE": {
+            "total": 16,
+            "correct": 11
+          },
+          "NO_ACTION": {
+            "total": 5,
+            "correct": 4
+          },
+          "INVALID_ARGUMENT": {
+            "total": 0,
+            "correct": 0
+          }
+        },
+        "false_call": 2,
+        "missed": 0,
+        "invalid": 0,
+        "nll": 0.02072122270260715
+      },
+      "historical": {
+        "total": 129,
+        "correct": 120,
+        "by_class": {
+          "TOOL": {
+            "total": 84,
+            "correct": 81
+          },
+          "CLARIFY": {
+            "total": 16,
+            "correct": 16
+          },
+          "OUT_OF_SCOPE": {
+            "total": 20,
+            "correct": 15
+          },
+          "NO_ACTION": {
+            "total": 7,
+            "correct": 6
+          },
+          "INVALID_ARGUMENT": {
+            "total": 2,
+            "correct": 2
+          }
+        },
+        "false_call": 2,
+        "missed": 2,
+        "invalid": 0,
+        "nll": 0.01857471727631737
+      },
+      "synthetic": {
+        "total": 52,
+        "correct": 46,
+        "by_class": {
+          "TOOL": {
+            "total": 27,
+            "correct": 25
+          },
+          "CLARIFY": {
+            "total": 7,
+            "correct": 7
+          },
+          "OUT_OF_SCOPE": {
+            "total": 10,
+            "correct": 8
+          },
+          "NO_ACTION": {
+            "total": 5,
+            "correct": 4
+          },
+          "INVALID_ARGUMENT": {
+            "total": 3,
+            "correct": 2
+          }
+        },
+        "false_call": 3,
+        "missed": 2,
+        "invalid": 0,
+        "nll": 0.028701300048828125
+      }
+    }
+  },
+  "paired_exact": {
+    "validation": {
+      "both": 42,
+      "v4_only": 0,
+      "v5_only": 0,
+      "neither": 2
+    },
+    "additional": {
+      "both": 76,
+      "v4_only": 2,
+      "v5_only": 2,
+      "neither": 5
+    },
+    "synthetic": {
+      "both": 46,
+      "v4_only": 1,
+      "v5_only": 0,
+      "neither": 5
+    },
+    "historical": {
+      "both": 118,
+      "v4_only": 2,
+      "v5_only": 2,
+      "neither": 7
+    }
+  },
+  "peak_reduction_percent": 48.24351641215385,
+  "time_increase_percent": 25.253828105293863,
+  "v5_whole_system_energy_estimate": {
+    "wh": 54.79932326223555,
+    "seconds": 8409.375730667001,
+    "maxgap": 5.04829520900239,
+    "samples": 1673,
+    "changes": 147,
+    "wall": 8409.465374946594
+  },
+  "notes": [
+    "MLX peak allocations cover precomputation and training, excluding evaluation.",
+    "Historical includes all validation examples. The synthetic set contains 13 scenario families.",
+    "The energy estimate is for the whole machine, including startup and cache checks. There is no matched V4 energy measurement."
+  ]
+}
