@@ -1,5 +1,7 @@
 # ScrapLoRA experiments on FunctionGemma and Qwen3-4B
 
+**Latest study** · [ScrapLoRA V5 on Qwen3-4B](scraplora-qwen3-study-7.md) · [Aggregate metrics](scraplora-qwen3-study-7.json)
+
 These experiments compare where LoRA adapters are placed and how that placement affects task accuracy and peak GPU memory. Studies 1–3 used the same FunctionGemma checkpoint and FP32. Studies 1 and 2 used an NVIDIA Tesla T4 and three epochs per run. Study 3 used Apple M2 with 8 GB of unified memory. [Study 4](#study-4--scraplora-on-functiongemma) compares routed ScrapLoRA with a historical MLX run on 6,652 training examples.
 
 ## Study 1 — ScrapLoRA v1
@@ -146,3 +148,11 @@ Validation selected epoch 3 for LoRA and epoch 2 for V4. The historical 127/129 
 V4 reused a 1.14 GB disk cache for the frozen prefix. Its time includes precomputation. The all-block baseline recomputed activations during backpropagation to fit in memory. Evaluation, pauses between runs and some bookkeeping were excluded. Sleep, interruptions and background load can affect timings. This single run compares complete configurations. It cannot isolate the effect of individual changes or establish energy savings. No power samples were collected for these full runs.
 
 [Study 6 aggregate metrics](scraplora-qwen3-study-6.json)
+
+## Study 7 — ScrapLoRA V5 memory trade-off
+
+On an 8 GB M2, V5 reduced peak MLX allocation during preparation and training from **3.43 GB to 1.78 GB** compared with V4. It split the frozen stack into two disk-backed stages and recomputed activations during backpropagation. Recorded time rose from 1 h 52 min to 2 h 20 min and the activation cache grew from 1.14 GB to 2.96 GB.
+
+Both variants scored 42/44 on validation and 78/85 on additional cases. V5 scored 46/52 on a separate synthetic set, one fewer than V4. These are single-seed results. Peak MLX allocation excludes evaluation and is only part of total system memory.
+
+[Technical report](scraplora-qwen3-study-7.md) · [Aggregate measurements](scraplora-qwen3-study-7.json)
